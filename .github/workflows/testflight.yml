@@ -15,13 +15,15 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 45
     env:
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      # Team ID and Bundle ID are not secret (they're embedded in every signed app).
+      # A repository secret/variable with the same name overrides these defaults.
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID || 'KK2M84H83J' }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
       SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
       GETSONGBPM_API_KEY: ${{ secrets.GETSONGBPM_API_KEY }}
-      APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+      APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID || 'com.stasgold.spotifyme' }}
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
