@@ -31,7 +31,8 @@ jobs:
       - name: Check required secrets
         run: |
           missing=()
-          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY SPOTIFY_CLIENT_ID APP_BUNDLE_ID; do
+          # SPOTIFY_CLIENT_ID is optional: without it, the app asks for the Client ID on first launch.
+          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY APP_BUNDLE_ID; do
             [ -n "${!name}" ] || missing+=("$name")
           done
           if [ ${#missing[@]} -gt 0 ]; then
