@@ -100,18 +100,13 @@ In GitHub, go to **Settings → Secrets and variables → Actions**.
 
 | Secret | Value |
 |---|---|
-| `APPLE_TEAM_ID` | your 10-character Team ID |
 | `ASC_KEY_ID` | the API key's Key ID |
 | `ASC_ISSUER_ID` | the Issuer ID |
 | `ASC_PRIVATE_KEY` | the full contents of the `.p8` file, including the `BEGIN`/`END` lines |
-| `SPOTIFY_CLIENT_ID` | your Spotify app's Client ID |
+| `SPOTIFY_CLIENT_ID` | *(optional)* your Spotify app's Client ID. Without it, the app asks for it on first launch. |
 | `GETSONGBPM_API_KEY` | *(optional)* your GetSongBPM key |
 
-**Variables** tab:
-
-| Variable | Value |
-|---|---|
-| `APP_BUNDLE_ID` | the Bundle ID from step 1 |
+The Team ID (`KK2M84H83J`) and Bundle ID (`com.stasgold.spotifyme`) are set as defaults in the workflow, because they aren't secret. To use different ones, add an `APPLE_TEAM_ID` secret or an `APP_BUNDLE_ID` variable; either overrides the default.
 
 ### 4. Run it
 1. Go to **Actions → Upload to TestFlight → Run workflow**. You can also push a tag such as `v1.0.1`.

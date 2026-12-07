@@ -7,7 +7,7 @@ SPOTIFY_CLIENT_ID =
 GETSONGBPM_API_KEY =
 
 // Your Apple developer team ID (Xcode > Settings > Accounts), needed to run on a real iPhone.
-DEVELOPMENT_TEAM =
+DEVELOPMENT_TEAM = KK2M84H83J
 
 // Must be unique to you, e.g. com.yourname.spotifyme
-APP_BUNDLE_ID = com.example.spotifyme
+APP_BUNDLE_ID = com.stasgold.spotifyme
